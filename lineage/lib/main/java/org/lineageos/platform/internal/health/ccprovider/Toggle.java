@@ -6,7 +6,6 @@
 package org.lineageos.platform.internal.health.ccprovider;
 
 import static lineageos.health.HealthInterface.MODE_AUTO;
-import static lineageos.health.HealthInterface.MODE_LIMIT;
 import static lineageos.health.HealthInterface.MODE_MANUAL;
 
 import static org.lineageos.platform.internal.health.Util.msToHMSString;
@@ -236,11 +235,6 @@ public class Toggle extends ChargingControlProvider {
         } catch (Exception e) {
             Log.e(TAG, "Failed to set charging enabled", e);
         }
-    }
-
-    @Override
-    public boolean isChargingControlModeSupported(int mode) {
-        return mode == MODE_AUTO || mode == MODE_MANUAL || mode == MODE_LIMIT;
     }
 
     @Override

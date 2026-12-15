@@ -148,15 +148,6 @@ public abstract class ChargingControlProvider {
     public abstract boolean requiresBatteryLevelMonitoring();
 
     /**
-     * Whether this provider supports the mode.
-     * Available modes:
-     *     - ${@link lineageos.health.HealthInterface#MODE_AUTO}
-     *     - ${@link lineageos.health.HealthInterface#MODE_MANUAL}
-     *     - ${@link lineageos.health.HealthInterface#MODE_LIMIT}
-     */
-    public abstract boolean isChargingControlModeSupported(int mode);
-
-    /**
      * Whether the HAL supports the mode or modes
      *
      * @param mode One or more {@link vendor.lineage.health.ChargingControlSupportedMode}

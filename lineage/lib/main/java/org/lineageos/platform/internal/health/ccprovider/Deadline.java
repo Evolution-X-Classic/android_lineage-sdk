@@ -5,9 +5,6 @@
 
 package org.lineageos.platform.internal.health.ccprovider;
 
-import static lineageos.health.HealthInterface.MODE_AUTO;
-import static lineageos.health.HealthInterface.MODE_MANUAL;
-
 import android.content.Context;
 import android.util.Log;
 
@@ -76,11 +73,6 @@ public class Deadline extends ChargingControlProvider {
     @Override
     public boolean isSupported() {
         return isHALModeSupported(ChargingControlSupportedMode.DEADLINE);
-    }
-
-    @Override
-    public boolean isChargingControlModeSupported(int mode) {
-        return mode == MODE_AUTO || mode == MODE_MANUAL;
     }
 
     @Override

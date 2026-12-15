@@ -5,10 +5,6 @@
 
 package org.lineageos.platform.internal.health.ccprovider;
 
-import static lineageos.health.HealthInterface.MODE_AUTO;
-import static lineageos.health.HealthInterface.MODE_LIMIT;
-import static lineageos.health.HealthInterface.MODE_MANUAL;
-
 import android.content.Context;
 import android.util.Log;
 
@@ -84,11 +80,6 @@ public class Limit extends ChargingControlProvider {
     @Override
     public boolean requiresBatteryLevelMonitoring() {
         return !isHALModeSupported(ChargingControlSupportedMode.BYPASS);
-    }
-
-    @Override
-    public boolean isChargingControlModeSupported(int mode) {
-        return mode == MODE_AUTO || mode == MODE_MANUAL || mode == MODE_LIMIT;
     }
 
     @Override
