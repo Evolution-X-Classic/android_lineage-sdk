@@ -73,6 +73,8 @@ public class ChargingControlController extends LineageHealthFeature {
 
     // Current selected provider
     private ChargingControlProvider mCurrentProvider;
+    // Mode that mCurrentProvider was selected for. The setting can already hold a newer one.
+    private int mCurrentMode = MODE_NONE;
     private Deadline mDeadline;
     private Limit mLimit;
     private Toggle mToggle;
@@ -149,9 +151,7 @@ public class ChargingControlController extends LineageHealthFeature {
             return false;
         }
 
-        mCurrentProvider = getProviderForMode(mode);
-
-        if (mCurrentProvider == null) {
+        if (getProviderForMode(mode) == null) {
             return false;
         }
 
@@ -360,7 +360,7 @@ public class ChargingControlController extends LineageHealthFeature {
         final long currentTime = System.currentTimeMillis();
         Log.i(TAG, "Current time is " + msToString(mContext, currentTime));
         long targetTime = 0, startTime = currentTime;
-        int mode = getMode();
+        int mode = mCurrentMode;
 
         if (mode == MODE_AUTO) {
             // Use alarm as the target time. Maybe someday we can use a model.
@@ -421,7 +421,7 @@ public class ChargingControlController extends LineageHealthFeature {
             return;
         }
 
-        int mode = getMode();
+        int mode = mCurrentMode;
         int limit = getLimit();
 
         mCurrentProvider.enable();
@@ -505,7 +505,12 @@ public class ChargingControlController extends LineageHealthFeature {
             setMode(mDefaultMode);
             return;
         }
-        mCurrentProvider = provider;
+        if (provider != mCurrentProvider) {
+            // The old provider may have left a limit or a deadline in the charging HAL.
+            mCurrentProvider.disable();
+            mCurrentProvider = provider;
+        }
+        mCurrentMode = mode;
 
         // Reset internal states
         resetInternalState();
