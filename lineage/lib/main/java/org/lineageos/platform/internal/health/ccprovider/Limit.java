@@ -39,6 +39,13 @@ public class Limit extends ChargingControlProvider {
     }
 
     @Override
+    protected boolean onBatteryChanged(float batteryPct, long startTime, long targetTime,
+            int configMode) {
+        // A limit can't follow a schedule, so charge normally.
+        return false;
+    }
+
+    @Override
     protected void onEnabled() {
         onReset();
     }

@@ -175,11 +175,11 @@ public class ChargingControlController extends LineageHealthFeature {
             if (mDeadline.isSupported()) {
                 return mDeadline;
             }
-            if (mLimit.isSupported()) {
-                return mLimit;
-            }
             if (mToggle.isSupported()) {
                 return mToggle;
+            }
+            if (mLimit.isSupported()) {
+                return mLimit;
             }
         }
 
